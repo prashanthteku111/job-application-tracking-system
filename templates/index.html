@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Application Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<p>
+    <a href="/analytics">View Analytics</a>
+</p>
+
+<body>
+<div class="container">
+<h1>Job Application Tracker</h1>
+
+<div class="card">
+<h2>Add New Job Application</h2>
+<form method="POST" action="/add">
+
+    <label>Company Name:</label><br>
+    <input type="text" name="company" required><br><br>
+
+    <label>Job Role:</label><br>
+    <input type="text" name="role" required><br><br>
+
+    <label>Status:</label><br>
+    <select name="status" required>
+        <option value="Applied">Applied</option>
+        <option value="Interview">Interview</option>
+        <option value="Rejected">Rejected</option>
+        <option value="Offer">Offer</option>
+    </select><br><br>
+
+    <label>Notes:</label><br>
+    <textarea name="notes"></textarea><br><br>
+
+    <button type="submit" class="btn-primary">Add Application</button>
+</form>
+</div>
+<hr>
+<h2>Search Applications</h2>
+
+<form method="GET" action="/">
+    <label>Search by:</label><br>
+    <select name="type">
+        <option value="company">Company</option>
+        <option value="status">Status</option>
+    </select><br><br>
+
+    <input type="text" name="query" placeholder="Enter company or status" required>
+    <br><br>
+
+    <button type="submit">Search</button>
+    <a href="/" style="margin-left:10px;">Reset</a>
+</form>
+
+<hr>
+
+<div class="card">
+<h2>Job Applications</h2>
+
+{% if applications %}
+<table border="1" cellpadding="8">
+    <td class="action-buttons">
+    <tr>
+        <th>ID</th>
+        <th>Company</th>
+        <th>Role</th>
+        <th>Status</th>
+        <th>Notes</th>
+        <th>Action</th>
+    </tr>
+
+    {% for app in applications %}
+    <tr>
+        <td>{{ app[0] }}</td>
+        <td>{{ app[1] }}</td>
+        <td>{{ app[2] }}</td>
+        <td>
+            <form method="POST" action="/update/{{ app[0] }}">
+                <select name="status">
+                    <option value="Applied" {{ 'selected' if app[3]=='Applied' else '' }}>Applied</option>
+                    <option value="Interview" {{ 'selected' if app[3]=='Interview' else '' }}>Interview</option>
+                    <option value="Rejected" {{ 'selected' if app[3]=='Rejected' else '' }}>Rejected</option>
+                    <option value="Offer" {{ 'selected' if app[3]=='Offer' else '' }}>Offer</option>
+                </select>
+        </td>
+        <td>{{ app[4] if app[4] else "-" }}</td>
+        <td>
+                <button type="submit" class="btn-update">Update</button>
+            </form>
+
+            <form method="POST" action="/delete/{{ app[0] }}" style="display:inline;">
+                <button type="submit" class="btn-danger">Delete</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+
+{% else %}
+<p>No applications found</p>
+{% endif %}
+</div>
+</body>
+</html>

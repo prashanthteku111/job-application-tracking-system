@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analytics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>📊 Job Application Analytics</h1>
+
+<p><strong>Total Applications:</strong> {{ total }}</p>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Status</th>
+        <th>Count</th>
+    </tr>
+
+    {% for row in status_data %}
+    <tr>
+        <td>{{ row[0] }}</td>
+        <td>{{ row[1] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+<a href="/">⬅ Back to Home</a>
+
+</body>
+</html>
